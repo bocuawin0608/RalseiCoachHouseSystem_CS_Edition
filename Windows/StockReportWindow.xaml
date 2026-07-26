@@ -16,7 +16,9 @@
 
         <!-- Filter toolbar -->
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,8">
-            <CheckBox x:Name="LowStockFilter" Content="Show low stock only" Margin="0,0,16,0" VerticalAlignment="Center"
+            <CheckBox x:Name="LowStockFilter" Content="Show low stock only" Margin="0,0,12,0" VerticalAlignment="Center"
+                      Checked="Filter_Changed" Unchecked="Filter_Changed"/>
+            <CheckBox x:Name="ShowInactiveFilter" Content="Include discontinued" IsChecked="True" Margin="0,0,12,0" VerticalAlignment="Center"
                       Checked="Filter_Changed" Unchecked="Filter_Changed"/>
             <Button Content="Refresh" Width="80" Height="28" Click="RefreshBtn_Click"/>
         </StackPanel>
@@ -26,9 +28,16 @@
             <DataGrid.RowStyle>
                 <Style TargetType="DataGridRow">
                     <Style.Triggers>
-                        <DataTrigger Binding="{Binding Status}" Value="Low">
+                        <DataTrigger Binding="{Binding Status}" Value="Out of Stock — Reorder">
                             <Setter Property="Background" Value="#FFF0E0"/>
                             <Setter Property="FontWeight" Value="Bold"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Status}" Value="Discontinued — Clear Remaining">
+                            <Setter Property="Background" Value="#E0E0FF"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Status}" Value="Retired">
+                            <Setter Property="Background" Value="#E0E0E0"/>
+                            <Setter Property="Foreground" Value="#888888"/>
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
@@ -36,9 +45,10 @@
             <DataGrid.Columns>
                 <DataGridTextColumn Header="SKU" Binding="{Binding SKU}" Width="100"/>
                 <DataGridTextColumn Header="Product" Binding="{Binding ProductName}" Width="*"/>
+                <DataGridCheckBoxColumn Header="Active" Binding="{Binding IsActive}" Width="60"/>
                 <DataGridTextColumn Header="Current Stock" Binding="{Binding CurrentStock}" Width="100"/>
                 <DataGridTextColumn Header="Reorder Level" Binding="{Binding ReorderLevel}" Width="110"/>
-                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="70"/>
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="200"/>
             </DataGrid.Columns>
         </DataGrid>
 

@@ -52,7 +52,8 @@ CREATE TABLE Product (
     Name          NVARCHAR(150) NOT NULL,
     Unit          VARCHAR(20)   NOT NULL,
     Category      NVARCHAR(50)  NULL,
-    ReorderLevel  INT           NOT NULL DEFAULT 0
+    ReorderLevel  INT           NOT NULL DEFAULT 0,
+    IsActive      BIT           NOT NULL DEFAULT 1
 );
 GO
 

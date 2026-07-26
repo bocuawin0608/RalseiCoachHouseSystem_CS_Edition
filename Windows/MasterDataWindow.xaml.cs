@@ -88,6 +88,7 @@ public partial class MasterDataWindow : Window
                 ProdUnit.Text = p.Unit;
                 ProdCategory.Text = p.Category;
                 ProdReorder.Text = p.ReorderLevel.ToString();
+                ProdActive.IsChecked = p.IsActive;
                 break;
             case EntityType.Partner when _selectedItem is Partner p:
                 PartName.Text = p.Name;
@@ -103,7 +104,7 @@ public partial class MasterDataWindow : Window
     {
         LocCode.Clear(); LocZone.Clear(); LocDesc.Clear();
         ProdSku.Clear(); ProdName.Clear(); ProdUnit.Clear();
-        ProdCategory.Clear(); ProdReorder.Clear();
+        ProdCategory.Clear(); ProdReorder.Clear(); ProdActive.IsChecked = true;
         PartName.Clear(); PartPhone.Clear(); PartEmail.Clear(); PartAddress.Clear();
         PartType.SelectedIndex = 0;
     }
@@ -211,7 +212,8 @@ public partial class MasterDataWindow : Window
                             Name = ProdName.Text.Trim(),
                             Unit = ProdUnit.Text.Trim(),
                             Category = ProdCategory.Text.Trim(),
-                            ReorderLevel = int.TryParse(ProdReorder.Text.Trim(), out var rl) ? rl : 0
+                            ReorderLevel = int.TryParse(ProdReorder.Text.Trim(), out var rl) ? rl : 0,
+                            IsActive = ProdActive.IsChecked == true
                         });
                         break;
                     case EntityType.Partner:
@@ -248,6 +250,7 @@ public partial class MasterDataWindow : Window
                             dbProd.Unit = ProdUnit.Text.Trim();
                             dbProd.Category = ProdCategory.Text.Trim();
                             dbProd.ReorderLevel = int.TryParse(ProdReorder.Text.Trim(), out var rl) ? rl : 0;
+                            dbProd.IsActive = ProdActive.IsChecked == true;
                         }
                         break;
                     case EntityType.Partner when _selectedItem is Partner part:
@@ -301,7 +304,7 @@ public partial class MasterDataWindow : Window
     {
         LocCode.IsEnabled = enabled; LocZone.IsEnabled = enabled; LocDesc.IsEnabled = enabled;
         ProdSku.IsEnabled = enabled; ProdName.IsEnabled = enabled; ProdUnit.IsEnabled = enabled;
-        ProdCategory.IsEnabled = enabled; ProdReorder.IsEnabled = enabled;
+        ProdCategory.IsEnabled = enabled; ProdReorder.IsEnabled = enabled; ProdActive.IsEnabled = enabled;
         PartName.IsEnabled = enabled; PartType.IsEnabled = enabled;
         PartPhone.IsEnabled = enabled; PartEmail.IsEnabled = enabled; PartAddress.IsEnabled = enabled;
     }

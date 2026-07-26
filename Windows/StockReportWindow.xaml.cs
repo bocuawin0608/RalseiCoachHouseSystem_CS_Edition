@@ -10,6 +10,7 @@ public class StockReportItem
 {
     public string SKU { get; set; } = "";
     public string ProductName { get; set; } = "";
+    public bool IsActive { get; set; }
     public int CurrentStock { get; set; }
     public int ReorderLevel { get; set; }
     public string Status { get; set; } = "";
@@ -29,31 +30,46 @@ public partial class StockReportWindow : Window
     {
         using var ctx = new WarehouseContext();
 
-        var stockMap = ctx.StockTransactions
-            .GroupBy(st => st.ProductId)
-            .ToDictionary(g => g.Key, g => g.Sum(st => st.Quantity));
-
         _allItems = ctx.Products.ToList().Select(p =>
         {
-            var stock = stockMap.GetValueOrDefault(p.ProductId, 0);
+            var stock = ctx.StockTransactions
+                .Where(t => t.ProductId == p.ProductId)
+                .Sum(t => (int?)t.Quantity) ?? 0;
+
+            var status = (p.IsActive, stock) switch
+            {
+                (true, > 0) => "In Stock",
+                (true, 0)   => "Out of Stock — Reorder",
+                (false, > 0) => "Discontinued — Clear Remaining",
+                (false, 0)  => "Retired",
+                _ => "Unknown"
+            };
+
             return new StockReportItem
             {
                 SKU = p.SKU,
                 ProductName = p.Name,
+                IsActive = p.IsActive,
                 CurrentStock = stock,
                 ReorderLevel = p.ReorderLevel,
-                Status = stock < p.ReorderLevel ? "Low" : "OK"
+                Status = status
             };
-        }).OrderBy(r => r.Status).ThenBy(r => r.SKU).ToList();
+        }).OrderBy(r => r.IsActive).ThenBy(r => r.CurrentStock).ThenBy(r => r.SKU).ToList();
 
         ApplyFilter();
     }
 
     private void ApplyFilter()
     {
-        StockGrid.ItemsSource = LowStockFilter.IsChecked == true
-            ? _allItems.Where(r => r.Status == "Low").ToList()
-            : _allItems;
+        var filtered = _allItems.AsEnumerable();
+
+        if (LowStockFilter.IsChecked == true)
+            filtered = filtered.Where(r => r.Status == "Out of Stock — Reorder");
+
+        if (ShowInactiveFilter.IsChecked == false)
+            filtered = filtered.Where(r => r.IsActive);
+
+        StockGrid.ItemsSource = filtered.ToList();
     }
 
     private void Filter_Changed(object sender, RoutedEventArgs e)
@@ -78,12 +94,12 @@ public partial class StockReportWindow : Window
 
         var lines = new List<string>
         {
-            "SKU,Product,CurrentStock,ReorderLevel,Status"
+            "SKU,Product,Active,CurrentStock,ReorderLevel,Status"
         };
 
         foreach (var item in _allItems)
         {
-            lines.Add($"{EscapeCsv(item.SKU)},{EscapeCsv(item.ProductName)},{item.CurrentStock},{item.ReorderLevel},{item.Status}");
+            lines.Add($"{EscapeCsv(item.SKU)},{EscapeCsv(item.ProductName)},{item.IsActive},{item.CurrentStock},{item.ReorderLevel},{EscapeCsv(item.Status)}");
         }
 
         File.WriteAllText(save.FileName, string.Join(Environment.NewLine, lines));

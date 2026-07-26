@@ -8,4 +8,5 @@ public class Product
     public string Unit { get; set; } = string.Empty;
     public string? Category { get; set; }
     public int ReorderLevel { get; set; }
+    public bool IsActive { get; set; } = true;
 }

@@ -80,9 +80,10 @@
                         <TextBlock Grid.Row="0" Grid.Column="4" Text="Unit:" VerticalAlignment="Center"/>
                         <TextBox x:Name="ProdUnit" Grid.Row="0" Grid.Column="5" Margin="0,0,0,4"/>
                         <TextBlock Grid.Row="1" Grid.Column="0" Text="Category:" VerticalAlignment="Center"/>
-                        <TextBox x:Name="ProdCategory" Grid.Row="1" Grid.Column="1" Margin="0,0,12,4"/>
+                        <TextBox x:Name="ProdCategory" Grid.Row="0" Grid.Column="1" Margin="0,0,12,4"/>
                         <TextBlock Grid.Row="1" Grid.Column="2" Text="Reorder Level:" VerticalAlignment="Center"/>
                         <TextBox x:Name="ProdReorder" Grid.Row="1" Grid.Column="3" Margin="0,0,12,4"/>
+                        <CheckBox x:Name="ProdActive" Grid.Row="1" Grid.Column="4" Content="Active" IsChecked="True" VerticalAlignment="Center" Margin="12,0,0,0"/>
                     </Grid>
                 </StackPanel>
 
