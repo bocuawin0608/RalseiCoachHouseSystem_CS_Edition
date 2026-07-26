@@ -11,4 +11,5 @@ public class Order
     public int? ApprovedByStaffId { get; set; }
     public DateTime? ApprovedDate { get; set; }
     public List<OrderDetail> OrderDetails { get; set; } = new();
+    public Partner Partner { get; set; } = null!;
 }

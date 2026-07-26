@@ -22,7 +22,8 @@
         <!-- DataGrid -->
         <DataGrid x:Name="OrdersGrid" Grid.Row="1" AutoGenerateColumns="False"
                   IsReadOnly="True" SelectionMode="Single"
-                  SelectionChanged="OrdersGrid_SelectionChanged">
+                  SelectionChanged="OrdersGrid_SelectionChanged"
+                  MouseDoubleClick="OrdersGrid_MouseDoubleClick">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="#" Binding="{Binding OrderId}" Width="40"/>
                 <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="80"/>

@@ -1,0 +1,27 @@
+<Window x:Class="RalseiWarehouse.Windows.ProductLedgerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Stock Ledger"
+        Width="800" Height="450"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="TitleText" Grid.Row="0" FontSize="18" FontWeight="Bold" Margin="0,0,0,8"/>
+
+        <DataGrid x:Name="LedgerGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Date" Binding="{Binding DateStr}" Width="120"/>
+                <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="70"/>
+                <DataGridTextColumn Header="Qty" Binding="{Binding Quantity}" Width="60"/>
+                <DataGridTextColumn Header="Location" Binding="{Binding LocationCode}" Width="100"/>
+                <DataGridTextColumn Header="Staff" Binding="{Binding StaffName}" Width="*"/>
+                <DataGridTextColumn Header="Order" Binding="{Binding OrderRef}" Width="60"/>
+                <DataGridTextColumn Header="Running Balance" Binding="{Binding RunningBalance}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

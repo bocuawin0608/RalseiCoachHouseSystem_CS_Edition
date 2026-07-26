@@ -24,7 +24,9 @@
         </StackPanel>
 
         <!-- DataGrid with row highlighting -->
-        <DataGrid x:Name="StockGrid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True">
+        <DataGrid x:Name="StockGrid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True"
+                  MouseDoubleClick="StockGrid_MouseDoubleClick"
+                  SelectionChanged="StockGrid_SelectionChanged">
             <DataGrid.RowStyle>
                 <Style TargetType="DataGridRow">
                     <Style.Triggers>
@@ -54,6 +56,7 @@
 
         <!-- Export buttons -->
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+            <Button x:Name="HistoryBtn" Content="View History" Width="100" Height="28" Margin="0,0,8,0" IsEnabled="False" Click="HistoryBtn_Click"/>
             <Button Content="Export CSV" Width="100" Height="28" Margin="0,0,8,0" Click="ExportCsvBtn_Click"/>
             <Button Content="Export XML" Width="100" Height="28" Click="ExportXmlBtn_Click"/>
         </StackPanel>

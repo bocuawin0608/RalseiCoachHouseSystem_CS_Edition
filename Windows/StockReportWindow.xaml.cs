@@ -8,6 +8,7 @@ namespace RalseiWarehouse.Windows;
 
 public class StockReportItem
 {
+    public int ProductId { get; set; }
     public string SKU { get; set; } = "";
     public string ProductName { get; set; } = "";
     public bool IsActive { get; set; }
@@ -23,7 +24,7 @@ public partial class StockReportWindow : Window
     public StockReportWindow()
     {
         InitializeComponent();
-        LoadData();
+        Loaded += (s, e) => LoadData();
     }
 
     private void LoadData()
@@ -47,6 +48,7 @@ public partial class StockReportWindow : Window
 
             return new StockReportItem
             {
+                ProductId = p.ProductId,
                 SKU = p.SKU,
                 ProductName = p.Name,
                 IsActive = p.IsActive,
@@ -69,7 +71,8 @@ public partial class StockReportWindow : Window
         if (ShowInactiveFilter.IsChecked == false)
             filtered = filtered.Where(r => r.IsActive);
 
-        StockGrid.ItemsSource = filtered.ToList();
+        if (StockGrid != null)
+            StockGrid.ItemsSource = filtered.ToList();
     }
 
     private void Filter_Changed(object sender, RoutedEventArgs e)
@@ -77,9 +80,28 @@ public partial class StockReportWindow : Window
         ApplyFilter();
     }
 
+    private void StockGrid_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    {
+        HistoryBtn.IsEnabled = StockGrid.SelectedItem != null;
+    }
+
     private void RefreshBtn_Click(object sender, RoutedEventArgs e)
     {
         LoadData();
+    }
+
+    private void StockGrid_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    {
+        var item = StockGrid.SelectedItem as StockReportItem;
+        if (item != null)
+            new ProductLedgerWindow(item.ProductId, item.ProductName).ShowDialog();
+    }
+
+    private void HistoryBtn_Click(object sender, RoutedEventArgs e)
+    {
+        var item = StockGrid.SelectedItem as StockReportItem;
+        if (item != null)
+            new ProductLedgerWindow(item.ProductId, item.ProductName).ShowDialog();
     }
 
     private void ExportCsvBtn_Click(object sender, RoutedEventArgs e)

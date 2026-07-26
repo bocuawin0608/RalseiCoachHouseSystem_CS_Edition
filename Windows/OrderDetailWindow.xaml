@@ -1,0 +1,62 @@
+<Window x:Class="RalseiWarehouse.Windows.OrderDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Order Detail"
+        Width="850" Height="600"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock x:Name="HeaderText" Grid.Row="0" FontSize="18" FontWeight="Bold" Margin="0,0,0,4"/>
+
+        <!-- Order info -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock x:Name="InfoText" FontSize="13"/>
+        </StackPanel>
+
+        <!-- Section 1: Line Items -->
+        <TextBlock Grid.Row="2" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,4">Order Lines</TextBlock>
+        <DataGrid x:Name="LinesGrid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,20,0,4">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Product" Binding="{Binding ProductName}" Width="*"/>
+                <DataGridTextColumn Header="SKU" Binding="{Binding SKU}" Width="100"/>
+                <DataGridTextColumn Header="Quantity" Binding="{Binding Quantity}" Width="80"/>
+                <DataGridTextColumn Header="Unit Price" Binding="{Binding UnitPrice, StringFormat=N2}" Width="100"/>
+                <DataGridTextColumn Header="Total" Binding="{Binding Total, StringFormat=N2}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Section 2: Work Assignments -->
+        <TextBlock Grid.Row="3" FontSize="14" FontWeight="SemiBold" Margin="0,8,0,4">Work Assignments</TextBlock>
+        <DataGrid x:Name="AssignGrid" Grid.Row="3" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,20,0,4">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Staff" Binding="{Binding StaffName}" Width="*"/>
+                <DataGridTextColumn Header="Task" Binding="{Binding TaskType}" Width="90"/>
+                <DataGridTextColumn Header="Location" Binding="{Binding LocationCode}" Width="80"/>
+                <DataGridTextColumn Header="Due" Binding="{Binding DueDate, StringFormat=yyyy-MM-dd}" Width="90"/>
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Section 3: Stock Transactions -->
+        <TextBlock Grid.Row="4" FontSize="14" FontWeight="SemiBold" Margin="0,8,0,4">Stock Movements</TextBlock>
+        <DataGrid x:Name="StockGrid" Grid.Row="4" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,20,0,4">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Date" Binding="{Binding DateStr}" Width="120"/>
+                <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="70"/>
+                <DataGridTextColumn Header="Qty" Binding="{Binding Quantity}" Width="60"/>
+                <DataGridTextColumn Header="Location" Binding="{Binding LocationCode}" Width="100"/>
+                <DataGridTextColumn Header="Staff" Binding="{Binding StaffName}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

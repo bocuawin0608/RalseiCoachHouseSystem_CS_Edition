@@ -184,4 +184,11 @@ public partial class OrderListWindow : Window
     {
         LoadOrders();
     }
+
+    private void OrdersGrid_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    {
+        var selected = OrdersGrid.SelectedItem as OrderDisplay;
+        if (selected != null)
+            new OrderDetailWindow(selected.OrderId).ShowDialog();
+    }
 }
