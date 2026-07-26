@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using RalseiWarehouse.Data;
 
 namespace RalseiWarehouse.Windows;
@@ -19,7 +19,7 @@ public partial class ProductLedgerWindow : Window
     public ProductLedgerWindow(int productId, string productName)
     {
         InitializeComponent();
-        TitleText.Text = $"Stock Ledger — {productName}";
+        TitleText.Text = $"Stock Ledger â€” {productName}";
 
         using var ctx = new WarehouseContext();
         var history = ctx.StockTransactions

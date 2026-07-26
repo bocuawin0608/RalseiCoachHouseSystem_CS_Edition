@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using Microsoft.Data.SqlClient;
 using RalseiWarehouse.Data;
 using RalseiWarehouse.Models;
@@ -134,7 +134,7 @@ public partial class StaffManagementWindow : Window
         catch (Exception ex) when (ex.InnerException is SqlException sqlEx && sqlEx.Number == 547)
         {
             MessageBox.Show(
-                $"Cannot delete \"{_selected.Username}\" — they have records linked to them.\n" +
+                $"Cannot delete \"{_selected.Username}\" â€” they have records linked to them.\n" +
                 "Set their status to Inactive instead.",
                 "Referential Integrity", MessageBoxButton.OK, MessageBoxImage.Information);
         }

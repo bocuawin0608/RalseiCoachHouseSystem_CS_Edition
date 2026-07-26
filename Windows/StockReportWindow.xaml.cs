@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Windows;
 using System.Xml.Serialization;
 using RalseiWarehouse.Data;
@@ -40,8 +40,8 @@ public partial class StockReportWindow : Window
             var status = (p.IsActive, stock) switch
             {
                 (true, > 0) => "In Stock",
-                (true, 0)   => "Out of Stock — Reorder",
-                (false, > 0) => "Discontinued — Clear Remaining",
+                (true, 0)   => "Out of Stock - Reorder",
+                (false, > 0) => "Discontinued - Clear Remaining",
                 (false, 0)  => "Retired",
                 _ => "Unknown"
             };
@@ -66,7 +66,7 @@ public partial class StockReportWindow : Window
         var filtered = _allItems.AsEnumerable();
 
         if (LowStockFilter.IsChecked == true)
-            filtered = filtered.Where(r => r.Status == "Out of Stock — Reorder");
+            filtered = filtered.Where(r => r.Status == "Out of Stock - Reorder");
 
         if (ShowInactiveFilter.IsChecked == false)
             filtered = filtered.Where(r => r.IsActive);

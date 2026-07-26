@@ -1,4 +1,4 @@
-namespace RalseiWarehouse.Models;
+﻿namespace RalseiWarehouse.Models;
 
 public class Staff
 {

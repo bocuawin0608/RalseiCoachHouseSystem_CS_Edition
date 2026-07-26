@@ -1,4 +1,4 @@
-<Window x:Class="RalseiWarehouse.Windows.StockReportWindow"
+﻿<Window x:Class="RalseiWarehouse.Windows.StockReportWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Stock Report"
@@ -30,11 +30,11 @@
             <DataGrid.RowStyle>
                 <Style TargetType="DataGridRow">
                     <Style.Triggers>
-                        <DataTrigger Binding="{Binding Status}" Value="Out of Stock — Reorder">
+                        <DataTrigger Binding="{Binding Status}" Value="Out of Stock - Reorder">
                             <Setter Property="Background" Value="#FFF0E0"/>
                             <Setter Property="FontWeight" Value="Bold"/>
                         </DataTrigger>
-                        <DataTrigger Binding="{Binding Status}" Value="Discontinued — Clear Remaining">
+                        <DataTrigger Binding="{Binding Status}" Value="Discontinued - Clear Remaining">
                             <Setter Property="Background" Value="#E0E0FF"/>
                         </DataTrigger>
                         <DataTrigger Binding="{Binding Status}" Value="Retired">

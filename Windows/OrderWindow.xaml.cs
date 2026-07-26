@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using RalseiWarehouse.Data;
@@ -63,7 +63,7 @@ public partial class OrderWindow : Window
         _lines.Add(new OrderLineItem
         {
             ProductId = product.ProductId,
-            ProductName = $"{product.SKU} — {product.Name}",
+            ProductName = $"{product.SKU} â€” {product.Name}",
             Quantity = qty,
             UnitPrice = price
         });

@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Data.SqlClient;
 using RalseiWarehouse.Data;
@@ -20,7 +20,7 @@ public partial class MasterDataWindow : Window
         EntityCombo.SelectedIndex = 0;
     }
 
-    // ─── Data loading ──────────────────────────────────────────────
+    // â”€â”€â”€ Data loading â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     private void LoadData()
     {
@@ -43,7 +43,7 @@ public partial class MasterDataWindow : Window
         ClearForm();
     }
 
-    // ─── Entity switching ───────────────────────────────────────────
+    // â”€â”€â”€ Entity switching â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     private void EntityCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
@@ -59,7 +59,7 @@ public partial class MasterDataWindow : Window
         LoadData();
     }
 
-    // ─── Grid selection ─────────────────────────────────────────────
+    // â”€â”€â”€ Grid selection â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     private void DataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
@@ -70,7 +70,7 @@ public partial class MasterDataWindow : Window
         if (_selectedItem != null) PopulateForm();
     }
 
-    // ─── Form population / clearing ─────────────────────────────────
+    // â”€â”€â”€ Form population / clearing â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     private void PopulateForm()
     {
@@ -109,7 +109,7 @@ public partial class MasterDataWindow : Window
         PartType.SelectedIndex = 0;
     }
 
-    // ─── CRUD button handlers ───────────────────────────────────────
+    // â”€â”€â”€ CRUD button handlers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     private void AddBtn_Click(object sender, RoutedEventArgs e)
     {
@@ -174,7 +174,7 @@ public partial class MasterDataWindow : Window
                                      (sqlEx.Number == 547 || sqlEx.Number == 2627))
         {
             MessageBox.Show(
-                $"Cannot delete \"{name}\" — it is referenced by other records.\n" +
+                $"Cannot delete \"{name}\" â€” it is referenced by other records.\n" +
                 "Remove or update dependent records first.",
                 "Referential Integrity", MessageBoxButton.OK, MessageBoxImage.Information);
         }
@@ -285,7 +285,7 @@ public partial class MasterDataWindow : Window
         else ClearForm();
     }
 
-    // ─── Helpers ────────────────────────────────────────────────────
+    // â”€â”€â”€ Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     private bool ValidateForm()
     {
