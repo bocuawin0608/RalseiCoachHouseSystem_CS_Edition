@@ -50,7 +50,7 @@ public partial class OrderDetailWindow : Window
             return;
         }
 
-        HeaderText.Text = $"Order #{order.OrderId} â€” {order.Type}";
+        HeaderText.Text = $"Order #{order.OrderId} - {order.Type}";
         InfoText.Text = $"Partner: {order.Partner.Name}  |  Status: {order.Status}  |  Date: {order.OrderDate:yyyy-MM-dd}";
 
         // Line items

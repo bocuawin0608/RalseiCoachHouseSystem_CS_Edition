@@ -174,7 +174,7 @@ public partial class MasterDataWindow : Window
                                      (sqlEx.Number == 547 || sqlEx.Number == 2627))
         {
             MessageBox.Show(
-                $"Cannot delete \"{name}\" â€” it is referenced by other records.\n" +
+                $"Cannot delete \"{name}\" - it is referenced by other records.\n" +
                 "Remove or update dependent records first.",
                 "Referential Integrity", MessageBoxButton.OK, MessageBoxImage.Information);
         }

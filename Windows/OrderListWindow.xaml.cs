@@ -121,7 +121,7 @@ public partial class OrderListWindow : Window
             if (shortages.Count > 0)
             {
                 MessageBox.Show(
-                    "Cannot approve â€” insufficient available stock:\n" + string.Join("\n", shortages),
+                    "Cannot approve - insufficient available stock:\n" + string.Join("\n", shortages),
                     "Stock Check Failed", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }

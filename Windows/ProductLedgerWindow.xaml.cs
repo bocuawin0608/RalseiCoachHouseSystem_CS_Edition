@@ -19,7 +19,7 @@ public partial class ProductLedgerWindow : Window
     public ProductLedgerWindow(int productId, string productName)
     {
         InitializeComponent();
-        TitleText.Text = $"Stock Ledger â€” {productName}";
+        TitleText.Text = $"Stock Ledger - {productName}";
 
         using var ctx = new WarehouseContext();
         var history = ctx.StockTransactions

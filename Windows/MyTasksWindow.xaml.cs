@@ -96,7 +96,7 @@ public partial class MyTasksWindow : Window
             // Block if parent order is Cancelled
             if (order != null && order.Status == "Cancelled")
             {
-                MessageBox.Show("Cannot complete â€” the parent order has been cancelled.",
+                MessageBox.Show("Cannot complete - the parent order has been cancelled.",
                                 "Blocked", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -145,7 +145,7 @@ public partial class MyTasksWindow : Window
 
             if (movesStock && wa.LocationId == null)
             {
-                MessageBox.Show("Task has no location assigned â€” cannot write stock movement.",
+                MessageBox.Show("Task has no location assigned - cannot write stock movement.",
                                 "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }

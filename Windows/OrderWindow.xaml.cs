@@ -63,7 +63,7 @@ public partial class OrderWindow : Window
         _lines.Add(new OrderLineItem
         {
             ProductId = product.ProductId,
-            ProductName = $"{product.SKU} â€” {product.Name}",
+            ProductName = $"{product.SKU} - {product.Name}",
             Quantity = qty,
             UnitPrice = price
         });
