@@ -17,9 +17,10 @@
                    xmlns:local="clr-namespace:RalseiWarehouse"/>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,16">
-            <Button Content="Orders" Width="130" Height="30" Margin="0,0,10,0" Click="Orders_Click"/>
-            <Button Content="Work Assignments" Width="130" Height="30" Margin="0,0,10,0" Click="WorkAssignments_Click"/>
-            <Button Content="Master Data" Width="130" Height="30" Click="MasterData_Click"/>
+            <Button Content="Orders" Width="120" Height="30" Margin="0,0,8,0" Click="Orders_Click"/>
+            <Button Content="Work Assignments" Width="120" Height="30" Margin="0,0,8,0" Click="WorkAssignments_Click"/>
+            <Button Content="Master Data" Width="120" Height="30" Margin="0,0,8,0" Click="MasterData_Click"/>
+            <Button Content="Stock Report" Width="120" Height="30" Click="StockReport_Click"/>
         </StackPanel>
 
         <TextBlock Grid.Row="2" Text="Select a module above to begin."

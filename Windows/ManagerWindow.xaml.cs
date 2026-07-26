@@ -23,4 +23,9 @@ public partial class ManagerWindow : Window
     {
         new MasterDataWindow().ShowDialog();
     }
+
+    private void StockReport_Click(object sender, RoutedEventArgs e)
+    {
+        new StockReportWindow().ShowDialog();
+    }
 }

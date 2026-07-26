@@ -85,50 +85,62 @@ public partial class MyTasksWindow : Window
         var t = TasksGrid.SelectedItem as TaskDisplay;
         if (t == null || t.Status != "InProgress") return;
 
-        using var ctx = new WarehouseContext();
-        var wa = ctx.WorkAssignments.Find(t.AssignmentId);
-        if (wa == null) return;
-
-        // Get the order and its line items
-        var order = ctx.Orders.Find(wa.OrderId);
-
-        // Create StockTransactions for each order line
-        if (order != null)
+        try
         {
-            var lines = ctx.OrderDetails.Where(od => od.OrderId == order.OrderId).ToList();
-            var isIn = order.Type == "Purchase";
+            using var ctx = new WarehouseContext();
+            var wa = ctx.WorkAssignments.Find(t.AssignmentId);
+            if (wa == null) return;
 
-            foreach (var line in lines)
+            // Only Receiving/Picking tasks move stock
+            var movesStock = wa.TaskType is "Receiving" or "Picking";
+
+            if (movesStock && wa.LocationId == null)
             {
-                ctx.StockTransactions.Add(new Models.StockTransaction
+                MessageBox.Show("Task has no location assigned — cannot write stock movement.",
+                                "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            var order = ctx.Orders.Find(wa.OrderId);
+
+            if (movesStock && order != null)
+            {
+                var lines = ctx.OrderDetails.Where(od => od.OrderId == order.OrderId).ToList();
+                var isIn = order.Type == "Purchase";
+
+                foreach (var line in lines)
                 {
-                    ProductId = line.ProductId,
-                    LocationId = wa.LocationId ?? 0,
-                    OrderId = order.OrderId,
-                    StaffId = Session.CurrentUser!.StaffId,
-                    Type = isIn ? "In" : "Out",
-                    Quantity = isIn ? line.Quantity : -line.Quantity
-                });
+                    ctx.StockTransactions.Add(new Models.StockTransaction
+                    {
+                        ProductId = line.ProductId,
+                        LocationId = wa.LocationId!.Value,
+                        OrderId = order.OrderId,
+                        StaffId = Session.CurrentUser!.StaffId,
+                        Type = isIn ? "In" : "Out",
+                        Quantity = isIn ? line.Quantity : -line.Quantity
+                    });
+                }
             }
-        }
 
-        // Mark task Done
-        wa.Status = "Done";
-        wa.CompletedDate = DateTime.Now;
+            wa.Status = "Done";
+            wa.CompletedDate = DateTime.Now;
 
-        // Check if all tasks for this order are done
-        if (order != null)
-        {
-            var anyPending = ctx.WorkAssignments.Any(
-                wa2 => wa2.OrderId == order.OrderId && wa2.Status != "Done");
-
-            if (!anyPending)
+            if (order != null)
             {
-                order.Status = "Completed";
-            }
-        }
+                var anyPending = ctx.WorkAssignments.Any(
+                    wa2 => wa2.OrderId == order.OrderId && wa2.Status != "Done");
 
-        ctx.SaveChanges();
-        LoadTasks();
+                if (!anyPending)
+                    order.Status = "Completed";
+            }
+
+            ctx.SaveChanges();
+            LoadTasks();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Failed to complete task: {ex.InnerException?.Message ?? ex.Message}",
+                            "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
     }
 }

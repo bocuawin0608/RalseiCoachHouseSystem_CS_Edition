@@ -11,11 +11,16 @@ public partial class AdminWindow : Window
 
     private void StaffManagement_Click(object sender, RoutedEventArgs e)
     {
-        MessageBox.Show("Staff Management module — coming soon.", "Admin");
+        new StaffManagementWindow().ShowDialog();
     }
 
     private void MasterData_Click(object sender, RoutedEventArgs e)
     {
         new MasterDataWindow().ShowDialog();
+    }
+
+    private void StockReport_Click(object sender, RoutedEventArgs e)
+    {
+        new StockReportWindow().ShowDialog();
     }
 }
