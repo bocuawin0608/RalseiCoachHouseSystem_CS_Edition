@@ -16,7 +16,7 @@
         <!-- Row 0: Entity selector -->
         <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
             <TextBlock Text="Entity:" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold"/>
-            <ComboBox x:Name="EntityCombo" Width="160" SelectedIndex="0" SelectionChanged="EntityCombo_SelectionChanged">
+                <ComboBox x:Name="EntityCombo" Width="160" SelectionChanged="EntityCombo_SelectionChanged">
                 <ComboBoxItem Content="Location"/>
                 <ComboBoxItem Content="Product"/>
                 <ComboBoxItem Content="Partner"/>

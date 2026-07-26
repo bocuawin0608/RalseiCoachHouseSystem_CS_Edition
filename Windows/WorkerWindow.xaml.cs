@@ -11,6 +11,6 @@ public partial class WorkerWindow : Window
 
     private void MyTasks_Click(object sender, RoutedEventArgs e)
     {
-        MessageBox.Show("My Tasks module — coming soon.", "Worker");
+        new MyTasksWindow().ShowDialog();
     }
 }

@@ -1,0 +1,35 @@
+<Window x:Class="RalseiWarehouse.Windows.MyTasksWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="My Tasks"
+        Width="750" Height="400"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" FontSize="18" FontWeight="Bold" Margin="0,0,0,8">My Tasks</TextBlock>
+
+        <DataGrid x:Name="TasksGrid" Grid.Row="1" AutoGenerateColumns="False"
+                  IsReadOnly="True" SelectionMode="Single"
+                  SelectionChanged="TasksGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Order #" Binding="{Binding OrderId}" Width="60"/>
+                <DataGridTextColumn Header="Task" Binding="{Binding TaskType}" Width="90"/>
+                <DataGridTextColumn Header="Location" Binding="{Binding LocationCode}" Width="80"/>
+                <DataGridTextColumn Header="Assigned" Binding="{Binding AssignedDate, StringFormat=yyyy-MM-dd}" Width="90"/>
+                <DataGridTextColumn Header="Due" Binding="{Binding DueDate, StringFormat=yyyy-MM-dd}" Width="90"/>
+                <DataGridTextColumn Header="Started" Binding="{Binding StartedDate, StringFormat=yyyy-MM-dd}" Width="90"/>
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+            <Button x:Name="StartBtn" Content="Start" Width="90" Height="28" Margin="0,0,8,0" IsEnabled="False" Click="StartBtn_Click"/>
+            <Button x:Name="CompleteBtn" Content="Complete" Width="90" Height="28" IsEnabled="False" Click="CompleteBtn_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

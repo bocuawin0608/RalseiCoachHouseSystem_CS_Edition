@@ -11,12 +11,12 @@ public partial class ManagerWindow : Window
 
     private void Orders_Click(object sender, RoutedEventArgs e)
     {
-        MessageBox.Show("Orders module — coming soon.", "Manager");
+        new OrderListWindow().ShowDialog();
     }
 
     private void WorkAssignments_Click(object sender, RoutedEventArgs e)
     {
-        MessageBox.Show("Work Assignments module — coming soon.", "Manager");
+        new WorkAssignmentListWindow().ShowDialog();
     }
 
     private void MasterData_Click(object sender, RoutedEventArgs e)

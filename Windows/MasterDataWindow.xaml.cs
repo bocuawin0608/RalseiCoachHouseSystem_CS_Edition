@@ -17,9 +17,7 @@ public partial class MasterDataWindow : Window
     public MasterDataWindow()
     {
         InitializeComponent();
-        _currentEntity = EntityType.Location;
-        EntityTitle.Text = "Location";
-        LoadData();
+        EntityCombo.SelectedIndex = 0;
     }
 
     // ─── Data loading ──────────────────────────────────────────────
@@ -49,8 +47,9 @@ public partial class MasterDataWindow : Window
 
     private void EntityCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
+        if (EntityCombo.SelectedItem is not ComboBoxItem item) return;
         _currentEntity = (EntityType)EntityCombo.SelectedIndex;
-        EntityTitle.Text = ((ComboBoxItem)EntityCombo.SelectedItem).Content.ToString()!;
+        EntityTitle.Text = item.Content?.ToString() ?? "";
 
         LocationFields.Visibility = _currentEntity == EntityType.Location ? Visibility.Visible : Visibility.Collapsed;
         ProductFields.Visibility = _currentEntity == EntityType.Product ? Visibility.Visible : Visibility.Collapsed;
