@@ -19,8 +19,8 @@ public partial class AdminWindow : Window
         new MasterDataWindow().ShowDialog();
     }
 
-    private void StockReport_Click(object sender, RoutedEventArgs e)
+    private void Reports_Click(object sender, RoutedEventArgs e)
     {
-        new StockReportWindow().ShowDialog();
+        new ReportsWindow().ShowDialog();
     }
 }
