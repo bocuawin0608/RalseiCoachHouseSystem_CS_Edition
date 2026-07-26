@@ -22,7 +22,8 @@ public partial class OrderWindow : Window
     {
         InitializeComponent();
         LineItemsGrid.ItemsSource = _lines;
-        LoadPartners();
+        TypeCombo.SelectionChanged += TypeCombo_SelectionChanged;
+        TypeCombo.SelectedIndex = 0;
         LoadProducts();
     }
 
