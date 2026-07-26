@@ -14,6 +14,7 @@
         <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
             <Button Content="New Order" Width="100" Height="28" Margin="0,0,8,0" Click="NewOrderBtn_Click"/>
             <Button x:Name="ApproveBtn" Content="Approve" Width="90" Height="28" Margin="0,0,8,0" IsEnabled="False" Click="ApproveBtn_Click"/>
+            <Button x:Name="CancelBtn" Content="Cancel" Width="80" Height="28" Margin="0,0,8,0" IsEnabled="False" Click="CancelBtn_Click"/>
             <Button x:Name="TaskBtn" Content="Create Task" Width="100" Height="28" Margin="0,0,8,0" IsEnabled="False" Click="TaskBtn_Click"/>
             <Button Content="Refresh" Width="80" Height="28" Click="RefreshBtn_Click"/>
         </StackPanel>

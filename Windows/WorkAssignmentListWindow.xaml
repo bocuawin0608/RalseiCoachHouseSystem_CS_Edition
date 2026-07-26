@@ -13,6 +13,17 @@
         <TextBlock Grid.Row="0" FontSize="18" FontWeight="Bold" Margin="0,0,0,8">All Work Assignments</TextBlock>
 
         <DataGrid x:Name="AssignmentsGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsOverdue}" Value="True">
+                            <Setter Property="Background" Value="#FFE0E0"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="ToolTip" Value="This task is overdue"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
             <DataGrid.Columns>
                 <DataGridTextColumn Header="#" Binding="{Binding AssignmentId}" Width="40"/>
                 <DataGridTextColumn Header="Order #" Binding="{Binding OrderId}" Width="60"/>

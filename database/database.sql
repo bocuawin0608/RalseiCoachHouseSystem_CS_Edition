@@ -75,7 +75,9 @@ CREATE TABLE Orders (
     CreatedByStaffId   INT          NOT NULL FOREIGN KEY REFERENCES Staff(StaffId),
     OrderDate          DATETIME     NOT NULL DEFAULT GETDATE(),
     Status             VARCHAR(20)  NOT NULL DEFAULT 'Pending'
-                        CHECK (Status IN ('Pending','Approved','Completed','Cancelled'))
+                        CHECK (Status IN ('Pending','Approved','Completed','Cancelled')),
+    ApprovedByStaffId  INT          NULL FOREIGN KEY REFERENCES Staff(StaffId),
+    ApprovedDate       DATETIME     NULL
 );
 GO
 

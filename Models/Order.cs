@@ -8,5 +8,7 @@ public class Order
     public int CreatedByStaffId { get; set; }
     public DateTime OrderDate { get; set; } = DateTime.Now;
     public string Status { get; set; } = "Pending";
+    public int? ApprovedByStaffId { get; set; }
+    public DateTime? ApprovedDate { get; set; }
     public List<OrderDetail> OrderDetails { get; set; } = new();
 }

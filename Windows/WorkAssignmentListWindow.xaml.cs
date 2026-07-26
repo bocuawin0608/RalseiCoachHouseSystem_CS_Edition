@@ -12,6 +12,8 @@ public class AssignmentDisplay
     public string LocationCode { get; set; } = "";
     public DateTime? DueDate { get; set; }
     public string Status { get; set; } = "";
+    public bool IsOverdue => DueDate.HasValue && DueDate.Value < DateTime.Now
+                             && Status != "Done" && Status != "Cancelled";
 }
 
 public partial class WorkAssignmentListWindow : Window

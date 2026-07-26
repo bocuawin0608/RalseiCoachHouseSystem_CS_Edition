@@ -91,8 +91,57 @@ public partial class MyTasksWindow : Window
             var wa = ctx.WorkAssignments.Find(t.AssignmentId);
             if (wa == null) return;
 
-            // Only Receiving/Picking tasks move stock
+            var order = ctx.Orders.Find(wa.OrderId);
+
+            // Block if parent order is Cancelled
+            if (order != null && order.Status == "Cancelled")
+            {
+                MessageBox.Show("Cannot complete — the parent order has been cancelled.",
+                                "Blocked", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
             var movesStock = wa.TaskType is "Receiving" or "Picking";
+
+            // For Picking (Sales orders), re-run stock check
+            if (wa.TaskType == "Picking" && order != null)
+            {
+                var stockMap = ctx.StockTransactions
+                    .GroupBy(st => st.ProductId)
+                    .ToDictionary(g => g.Key, g => g.Sum(st => st.Quantity));
+
+                var committed = ctx.Orders
+                    .Where(o => o.Type == "Sales" && o.Status == "Approved"
+                             && o.OrderId != order.OrderId)
+                    .Join(ctx.OrderDetails, o => o.OrderId, od => od.OrderId, (o, od) => od)
+                    .GroupBy(od => od.ProductId)
+                    .ToDictionary(g => g.Key, g => g.Sum(od => od.Quantity));
+
+                var lines = ctx.OrderDetails.Where(od => od.OrderId == order.OrderId).ToList();
+                var shortages = new List<string>();
+
+                foreach (var line in lines)
+                {
+                    var product = ctx.Products.Find(line.ProductId);
+                    var physical = stockMap.GetValueOrDefault(line.ProductId, 0);
+                    var committedQty = committed.GetValueOrDefault(line.ProductId, 0);
+                    var available = physical - committedQty;
+
+                    if (available < line.Quantity)
+                    {
+                        shortages.Add(
+                            $"  {product?.SKU ?? "#" + line.ProductId}: need {line.Quantity}, have {available}");
+                    }
+                }
+
+                if (shortages.Count > 0)
+                {
+                    MessageBox.Show(
+                        "Insufficient stock to complete this task:\n" + string.Join("\n", shortages),
+                        "Stock Check Failed", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+            }
 
             if (movesStock && wa.LocationId == null)
             {
@@ -100,8 +149,6 @@ public partial class MyTasksWindow : Window
                                 "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-
-            var order = ctx.Orders.Find(wa.OrderId);
 
             if (movesStock && order != null)
             {

@@ -8,15 +8,19 @@ namespace RalseiWarehouse.Windows;
 public partial class CreateTaskWindow : Window
 {
     private readonly int _orderId;
+    private readonly string _orderType;
 
     public CreateTaskWindow(int orderId, string orderType)
     {
         InitializeComponent();
         _orderId = orderId;
+        _orderType = orderType;
         OrderIdLabel.Text = $"#{orderId} ({orderType})";
 
         LoadStaff();
         LoadLocations();
+
+        TaskTypeCombo.SelectionChanged += TaskTypeCombo_SelectionChanged;
 
         // Auto-suggest task type based on order type
         foreach (ComboBoxItem item in TaskTypeCombo.Items)
@@ -41,11 +45,52 @@ public partial class CreateTaskWindow : Window
         if (StaffCombo.Items.Count > 0) StaffCombo.SelectedIndex = 0;
     }
 
-    private void LoadLocations()
+    private void LoadLocations(List<int>? productIds = null)
     {
         using var ctx = new WarehouseContext();
-        LocationCombo.ItemsSource = ctx.Locations.OrderBy(l => l.Code).ToList();
+
+        if (productIds != null && productIds.Count > 0)
+        {
+            var locationIds = ctx.StockTransactions
+                .Where(st => productIds.Contains(st.ProductId))
+                .GroupBy(st => st.LocationId)
+                .Where(g => g.Sum(st => st.Quantity) > 0)
+                .Select(g => g.Key)
+                .ToList();
+
+            LocationCombo.ItemsSource = ctx.Locations
+                .Where(l => locationIds.Contains(l.LocationId))
+                .OrderBy(l => l.Code)
+                .ToList();
+        }
+        else
+        {
+            LocationCombo.ItemsSource = ctx.Locations.OrderBy(l => l.Code).ToList();
+        }
+
         if (LocationCombo.Items.Count > 0) LocationCombo.SelectedIndex = 0;
+    }
+
+    private void TaskTypeCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        var taskType = ((ComboBoxItem)TaskTypeCombo.SelectedItem).Content.ToString();
+
+        if (taskType == "Picking" && _orderType == "Sales")
+        {
+            using var ctx = new WarehouseContext();
+            var productIds = ctx.OrderDetails
+                .Where(od => od.OrderId == _orderId)
+                .Select(od => od.ProductId)
+                .ToList();
+
+            if (productIds.Count > 0)
+            {
+                LoadLocations(productIds);
+                return;
+            }
+        }
+
+        LoadLocations();
     }
 
     private void CreateBtn_Click(object sender, RoutedEventArgs e)
