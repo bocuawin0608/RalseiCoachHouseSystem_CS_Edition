@@ -1,0 +1,11 @@
+namespace RalseiWarehouse.Models;
+
+public class Order
+{
+    public int OrderId { get; set; }
+    public string Type { get; set; } = string.Empty;
+    public int PartnerId { get; set; }
+    public int CreatedByStaffId { get; set; }
+    public DateTime OrderDate { get; set; } = DateTime.Now;
+    public string Status { get; set; } = "Pending";
+}
