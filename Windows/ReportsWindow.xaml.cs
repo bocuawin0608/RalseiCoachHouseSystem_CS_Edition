@@ -1,4 +1,6 @@
+using System.Collections;
 using System.Windows;
+using System.Windows.Controls;
 using RalseiWarehouse.Data;
 
 namespace RalseiWarehouse.Windows;
@@ -312,4 +314,62 @@ public partial class ReportsWindow : Window
     }
 
     private void PartnerRefresh_Click(object sender, RoutedEventArgs e) => LoadPartners();
+
+    // ─── Export All to Excel ─────────────────────────────────────────
+
+    private void ExportAll_Click(object sender, RoutedEventArgs e)
+    {
+        var sfd = new Microsoft.Win32.SaveFileDialog
+        {
+            FileName = "WarehouseReports.xlsx",
+            Filter = "Excel files (*.xlsx)|*.xlsx|All files (*.*)|*.*"
+        };
+        if (sfd.ShowDialog() != true) return;
+
+        using var workbook = new ClosedXML.Excel.XLWorkbook();
+        WriteSheet(workbook, "Inventory", InvGrid);
+        WriteSheet(workbook, "Order Pipeline", PipeGrid);
+        WriteSheet(workbook, "Staff Performance", StaffPerfGrid);
+        WriteSheet(workbook, "Overdue Tasks", OverdueGrid);
+        WriteSheet(workbook, "Movement Summary", MoveGrid);
+        WriteSheet(workbook, "Partner Activity", PartnerGrid);
+
+        workbook.SaveAs(sfd.FileName);
+        MessageBox.Show($"Exported to {sfd.FileName}", "Done", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+    private static void WriteSheet(ClosedXML.Excel.XLWorkbook wb, string name, DataGrid grid)
+    {
+        var ws = wb.Worksheets.Add(name);
+        var columns = grid.Columns;
+
+        for (int ci = 0; ci < columns.Count; ci++)
+            ws.Cell(1, ci + 1).Value = columns[ci].Header?.ToString() ?? "";
+
+        var items = grid.ItemsSource as IEnumerable;
+        if (items == null) return;
+
+        int row = 2;
+        foreach (var item in items)
+        {
+            for (int ci = 0; ci < columns.Count; ci++)
+            {
+                if (columns[ci] is not DataGridTextColumn tc) continue;
+                var path = (tc.Binding as System.Windows.Data.Binding)?.Path.Path;
+                if (path == null) continue;
+                var prop = item.GetType().GetProperty(path);
+                if (prop == null) continue;
+                var val = prop.GetValue(item);
+
+                if (val is int i) ws.Cell(row, ci + 1).Value = i;
+                else if (val is decimal d) ws.Cell(row, ci + 1).Value = d;
+                else if (val is double db) ws.Cell(row, ci + 1).Value = db;
+                else if (val is DateTime dt) ws.Cell(row, ci + 1).Value = dt;
+                else ws.Cell(row, ci + 1).Value = val?.ToString() ?? "";
+            }
+            row++;
+        }
+
+        ws.Columns().AdjustToContents();
+    }
 }

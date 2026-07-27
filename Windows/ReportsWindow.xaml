@@ -5,7 +5,13 @@
         Width="900" Height="550"
         WindowStartupLocation="CenterScreen">
     <Grid Margin="12">
-        <TabControl x:Name="ReportTabs">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Button Grid.Row="0" Content="Export All to Excel" Width="130" Height="28"
+                HorizontalAlignment="Right" Margin="0,0,0,8" Click="ExportAll_Click"/>
+        <TabControl x:Name="ReportTabs" Grid.Row="1">
             <!-- ═══════ Tab 1: Inventory Status ═══════ -->
             <TabItem Header="Inventory Status">
                 <Grid>

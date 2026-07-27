@@ -149,7 +149,6 @@ public partial class OrderListWindow : Window
 
             order.Status = "Cancelled";
 
-            // Cascade-cancel all open work assignments for this order
             var openTasks = ctx.WorkAssignments
                 .Where(wa => wa.OrderId == order.OrderId && wa.Status != "Done");
             foreach (var task in openTasks)
