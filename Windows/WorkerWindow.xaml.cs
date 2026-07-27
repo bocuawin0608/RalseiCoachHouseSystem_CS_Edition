@@ -13,4 +13,11 @@ public partial class WorkerWindow : Window
     {
         new MyTasksWindow().ShowDialog();
     }
+
+    private void Logout_Click(object sender, RoutedEventArgs e)
+    {
+        Session.CurrentUser = null;
+        new LoginWindow().Show();
+        Close();
+    }
 }

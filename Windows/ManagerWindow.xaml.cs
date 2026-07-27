@@ -28,4 +28,11 @@ public partial class ManagerWindow : Window
     {
         new ReportsWindow().ShowDialog();
     }
+
+    private void Logout_Click(object sender, RoutedEventArgs e)
+    {
+        Session.CurrentUser = null;
+        new LoginWindow().Show();
+        Close();
+    }
 }

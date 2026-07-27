@@ -76,7 +76,6 @@ public partial class OrderListWindow : Window
         var order = ctx.Orders.Find(selected.OrderId);
         if (order == null || order.Status != "Pending") return;
 
-        // Segregation of duties: creator cannot approve their own order
         if (order.CreatedByStaffId == Session.CurrentUser!.StaffId)
         {
             MessageBox.Show("You cannot approve an order you created yourself.",
@@ -84,15 +83,12 @@ public partial class OrderListWindow : Window
             return;
         }
 
-        // For Sales orders, check stock sufficiency
         if (order.Type == "Sales")
         {
-            // Physical stock on hand
             var stockMap = ctx.StockTransactions
                 .GroupBy(st => st.ProductId)
                 .ToDictionary(g => g.Key, g => g.Sum(st => st.Quantity));
 
-            // Quantities already committed to other Approved-but-not-Completed Sales orders
             var committed = ctx.Orders
                 .Where(o => o.Type == "Sales" && o.Status == "Approved"
                          && o.OrderId != order.OrderId)
